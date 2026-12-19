@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Горнолыжная база · 3D</title>
+  <style>
+    body { margin:0; background:linear-gradient(#95b4bf,#e1edf0 40%,#dae8ef); color:#162d3b; font:16px system-ui,sans-serif }
+    canvas { display:block; width:100%; height:100dvh; cursor:grab }
+    canvas:active { cursor:grabbing }
+    nav, #status { position:fixed; left:50%; transform:translateX(-50%); background:#f8fcffed; border-radius:12px; box-shadow:0 3px 16px #1233; white-space:nowrap }
+    nav { bottom:max(14px,env(safe-area-inset-bottom)); padding:3px }
+    button,a { color:inherit; background:none; border:none; cursor:pointer; font:600 15px system-ui; border-radius:9px; min-width:46px; min-height:46px; vertical-align:middle }
+    button:hover,button:focus-visible { background:#d7e7ee }
+    button:active { background:#bed7df }
+    button[aria-label] { font-size:23px; font-weight:400 }
+    #status { top:40%; padding:14px; white-space:normal; text-align:center; width:min(290px,80%) }
+    #status a { display:block; line-height:46px }
+    canvas:focus-visible { outline:3px solid #126483; outline-offset:-3px }
+  </style>
+</head>
+<body>
+  <canvas tabindex="0" aria-label="Горнолыжная база. Вращайте сцену перетаскиванием или стрелками. Меняйте масштаб колесом, жестом двумя пальцами или клавишами плюс и минус."></canvas>
+  <div id="status" role="status">Загружаем сцену…</div>
+  <nav hidden aria-label="Управление камерой">
+    <button id="out" aria-label="Отдалить">−</button>
+    <button id="reset">Исходный вид</button>
+    <button id="in" aria-label="Приблизить">+</button>
+  </nav>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
